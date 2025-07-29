@@ -31,6 +31,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial check
     handleScrollAnimation();
 
+    // Function to dynamically assign view transition names
+    const assignTransitionNames = (selector, prefix) => {
+        document.querySelectorAll(selector).forEach((el, index) => {
+            el.style.viewTransitionName = `${prefix}-${index + 1}`;
+        });
+    };
+
+    // Assign transition names if view transitions are supported
+    if ('startViewTransition' in document) {
+        assignTransitionNames('.gallery-item', 'gallery');
+        assignTransitionNames('.card', 'service');
+        assignTransitionNames('.preview-card', 'preview');
+    }
+
     // Parallax effect for hero image (only on home page)
     const heroImg = document.querySelector('.hero img');
     if (heroImg) {
