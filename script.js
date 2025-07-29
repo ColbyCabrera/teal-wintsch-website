@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showPage('home');
 
     // Scroll-triggered animations & Parallax effect
-    const scrollElements = document.querySelectorAll('.card, .gallery-item, .about-text, .about-image, .rentals-content, .contact-info, .preview-card');
+    const scrollElements = document.querySelectorAll('[data-scroll-animate]');
     const heroImg = document.querySelector('.hero img');
 
     const elementInView = (el, dividend = 1) => {
