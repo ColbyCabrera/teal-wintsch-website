@@ -74,8 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initially show the home page
     showPage('home');
 
-    // Scroll-triggered animations
+    // Scroll-triggered animations & Parallax effect
     const scrollElements = document.querySelectorAll('.card, .gallery-item, .about-text, .about-image, .rentals-content, .contact-info, .preview-card');
+    const heroImg = document.querySelector('.hero img');
 
     const elementInView = (el, dividend = 1) => {
         const elementTop = el.getBoundingClientRect().top;
@@ -88,37 +89,48 @@ document.addEventListener('DOMContentLoaded', () => {
         element.classList.add('visible');
     };
 
-    const hideScrollElement = (element) => {
-        element.classList.remove('visible');
-    };
-
     const handleScrollAnimation = () => {
         scrollElements.forEach((el) => {
             if (elementInView(el, 1.25)) {
                 displayScrollElement(el);
-            } else {
-                // Optional: hide element when it's out of view
-                // hideScrollElement(el); 
             }
         });
+    };
+
+    const handleParallax = () => {
+        if (heroImg) {
+            const scrolled = window.scrollY;
+            if (scrolled < window.innerHeight) {
+                heroImg.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        }
+    };
+
+    // Throttle function to limit how often a function can be called.
+    const throttle = (func, limit) => {
+        let inThrottle;
+        return function() {
+            const args = arguments;
+            const context = this;
+            if (!inThrottle) {
+                func.apply(context, args);
+                inThrottle = true;
+                setTimeout(() => inThrottle = false, limit);
+            }
+        };
+    };
+
+    const onScroll = () => {
+        handleScrollAnimation();
+        handleParallax();
     };
     
     // Add class to elements for animation
     scrollElements.forEach(el => el.classList.add('scroll-animate'));
 
-    window.addEventListener('scroll', () => {
-        handleScrollAnimation();
-    });
+    // Add throttled scroll event listener
+    window.addEventListener('scroll', throttle(onScroll, 16));
 
     // Initial check
     handleScrollAnimation();
-
-    // Parallax effect for hero image
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const heroImg = document.querySelector('.hero img');
-        if (heroImg && scrolled < window.innerHeight) {
-            heroImg.style.transform = `translateY(${scrolled * 0.5}px)`;
-        }
-    });
 });
