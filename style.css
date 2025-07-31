@@ -154,19 +154,19 @@ html {
 /* 6. Header & Navigation */
 /* ============================ */
 header {
-    background-color: rgba(251, 250, 245, 0.85); /* Use new background color */
-    backdrop-filter: blur(12px);
-    position: fixed;
-    width: 100%;
-    top: 0;
-    z-index: 1000;
-    border-bottom: 1px solid var(--subtle-border-color);
-    /* Softer shadow for a more subtle lift */
-    box-shadow: none;
+  background-color: rgba(251, 250, 245, 0.85); /* Use new background color */
+  backdrop-filter: blur(12px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--subtle-border-color);
+  /* Softer shadow for a more subtle lift */
+  box-shadow: none;
 }
 
 .nav-toggle {
-    display: none;
+  display: none;
 }
 nav {
   display: flex;
@@ -310,8 +310,8 @@ main {
   /* Softer, warmer gradient that reveals more of the image */
   background: linear-gradient(
     to top,
-    rgba(251, 250, 245, 0.9) 0%, /* Fade to background color */
-    rgba(77, 66, 53, 0.1) 50%,
+    rgba(251, 250, 245, 0.9) 0%,
+    /* Fade to background color */ rgba(77, 66, 53, 0.1) 50%,
     rgba(77, 66, 53, 0.3) 100%
   );
   z-index: 2;
@@ -370,7 +370,7 @@ main {
 }
 
 .cta-button::after {
-  content: '→';
+  content: "→";
   position: absolute;
   right: -20px;
   opacity: 0;
@@ -642,55 +642,55 @@ footer p {
 /* 16. Responsive Design */
 /* ============================ */
 @media (max-width: 768px) {
-    .nav-toggle {
-        display: block;
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
-        background: none;
-        border: none;
-        cursor: pointer;
-        z-index: 1001;
-    }
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+  }
 
-    .nav-toggle .icon-bar {
-        display: block;
-        width: 25px;
-        height: 3px;
-        background-color: var(--primary-accent-color);
-        margin: 5px 0;
-        transition: transform 0.3s ease;
-    }
+  .nav-toggle .icon-bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-accent-color);
+    margin: 5px 0;
+    transition: transform 0.3s ease;
+  }
 
-    nav {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-    nav ul {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        margin-top: 1rem;
-    }
+  nav ul {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    margin-top: 1rem;
+  }
 
-    nav ul.active {
-        display: flex;
-    }
+  nav ul.active {
+    display: flex;
+  }
 
-    nav ul li {
-        margin-left: 0;
-        margin-bottom: 0.5rem;
-        width: 100%;
-    }
+  nav ul li {
+    margin-left: 0;
+    margin-bottom: 0.5rem;
+    width: 100%;
+  }
 
-    main {
-        padding-top: 80px; /* Adjust for fixed header */
-    }
+  main {
+    padding-top: 80px; /* Adjust for fixed header */
+  }
 
-    #home {
-        padding-top: 0; /* Override for home page */
-    }
+  #home {
+    padding-top: 0; /* Override for home page */
+  }
   .page {
     padding: 2rem;
   }
