@@ -1,16 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Nav toggle for mobile
-  const navToggle = document.querySelector('.nav-toggle');
-  const navList = document.querySelector('nav ul');
+  const navToggle = document.querySelector(".nav-toggle");
+  const navList = document.querySelector("nav ul");
+  const body = document.body;
 
   if (navToggle) {
-    navToggle.addEventListener('click', () => {
-      navList.classList.toggle('active');
+    navToggle.addEventListener("click", () => {
+      const isNavOpen = navList.classList.toggle("active");
+      navToggle.classList.toggle("nav-open", isNavOpen);
+      body.classList.toggle("nav-open", isNavOpen);
     });
   }
   // Scroll-triggered animations
   const scrollElements = document.querySelectorAll(
-    ".card, .gallery-item, .about-text, .about-image, .rentals-content, .contact-info, .preview-card"
+    ".card, .gallery-item, .about-text, .about-image, .rentals-content, .contact-info, .preview-card, .service-item, .rentals-image-container, .map-and-form"
   );
 
   const elementInView = (el, dividend = 1) => {
