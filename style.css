@@ -347,7 +347,7 @@ main {
   z-index: 3;
   max-width: 800px;
   padding: 2rem;
-  margin-left: 1%;
+  margin-left: 4%;
   animation: heroFadeIn 1.2s ease-out;
   text-align: left; /* Align text to the left for a more classic feel */
 }
@@ -1001,29 +1001,17 @@ body.nav-open {
 
   .hero-content {
     margin-left: 0;
-    text-align: center;
-  }
-
-  .hero-title {
-    font-size: 2.5rem;
-  }
-
-  .hero-quote {
-    font-size: 1.2rem;
-    max-width: 90%;
-    margin-left: auto;
-    margin-right: auto;
+    padding: 2rem !important;
+    padding-right: 4rem !important;
   }
 
   .hero-buttons {
     flex-direction: column;
-    align-items: center;
   }
 
   .cta-button {
     width: 100%;
     max-width: 280px;
-    text-align: center;
   }
 
   .home-preview {
@@ -1047,14 +1035,6 @@ body.nav-open {
 @media (max-width: 480px) {
   .hero {
     min-height: 70vh;
-  }
-
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .hero-quote {
-    font-size: 1rem;
   }
 
   .hero-content {
