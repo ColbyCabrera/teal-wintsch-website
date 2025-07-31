@@ -168,6 +168,7 @@ header {
 .nav-toggle {
   display: none;
 }
+
 nav {
   display: flex;
   justify-content: space-between;
@@ -643,10 +644,14 @@ footer p {
 /* ============================ */
 @media (max-width: 768px) {
   .nav-toggle {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 1.8rem;
+    right: 0rem;
+    transform: translateX(-50%);
     background: none;
     border: none;
     cursor: pointer;
@@ -655,11 +660,17 @@ footer p {
 
   .nav-toggle .icon-bar {
     display: block;
-    width: 25px;
+    width: 22px;
     height: 3px;
+    border-radius: 40px;
     background-color: var(--primary-accent-color);
-    margin: 5px 0;
     transition: transform 0.3s ease;
+  }
+
+  .nav-toggle {
+    .icon-bar:nth-child(2) {
+      width: 15px;
+    }
   }
 
   nav {
