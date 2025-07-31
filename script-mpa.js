@@ -1,4 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Nav toggle for mobile
+  const navToggle = document.querySelector('.nav-toggle');
+  const navList = document.querySelector('nav ul');
+
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      navList.classList.toggle('active');
+    });
+  }
   // Scroll-triggered animations
   const scrollElements = document.querySelectorAll(
     ".card, .gallery-item, .about-text, .about-image, .rentals-content, .contact-info, .preview-card"
