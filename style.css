@@ -127,6 +127,7 @@ h2,
 h3 {
   font-family: var(--font-heading);
   color: var(--primary-accent-color);
+  text-transform: uppercase;
 }
 
 a {
@@ -272,7 +273,7 @@ main {
 
 .page {
   display: none;
-  padding: 2rem 4rem;
+  padding: 0rem 0rem;
   max-width: 1200px;
   margin: 0 auto;
   opacity: 0;
