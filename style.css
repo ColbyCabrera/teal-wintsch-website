@@ -485,11 +485,27 @@ main {
 .about-text {
   grid-column: 1 / 2;
   grid-row: 1;
-  background: rgba(251, 250, 245, 0.9); /* Semi-transparent background */
-  backdrop-filter: blur(5px);
   padding: 2rem;
   z-index: 2;
-  border: 1px solid var(--subtle-border-color);
+}
+
+.about-text p {
+  margin-bottom: 1.5rem;
+}
+
+.about-pull-quote {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--primary-accent-color);
+  border-left: 3px solid var(--primary-accent-color);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+}
+
+.about-credentials {
+  font-size: 0.9rem;
+  color: var(--secondary-accent-color);
 }
 
 .about-image {
@@ -499,30 +515,56 @@ main {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   z-index: 1;
   margin-left: -4rem; /* Overlap effect */
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ============================ */
 /* 11. Services Page */
 /* ============================ */
-.service-cards {
+.service-item-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.service-item {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 2rem;
+  align-items: center;
 }
 
-.card {
-  background: transparent;
+.service-item:nth-child(even) .service-image {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.service-item:nth-child(even) .service-text {
+  grid-column: 2;
+}
+
+.service-image {
+  grid-column: 2;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.service-text {
+  grid-column: 1;
   padding: 2rem;
+  background: rgba(251, 250, 245, 0.9);
   border: 1px solid var(--subtle-border-color);
-  box-shadow: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  text-align: left;
 }
 
-.card:hover {
-  transform: none;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
-  border-color: var(--primary-accent-color);
+.service-text h2 {
+  margin-top: 0;
+}
+
+.service-text .cta-button {
+  margin-top: 1rem;
 }
 
 /* ============================ */
@@ -558,25 +600,81 @@ main {
 
 .gallery-item img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-.gallery-item h3 {
-  margin-top: 1rem;
-  padding: 0 1.5rem;
+.gallery-item:hover img {
+  transform: scale(1.05);
 }
 
-.gallery-item p {
-  padding: 0 1.5rem 1.5rem;
+.gallery-item-content {
+  padding: 1.5rem;
+}
+
+.gallery-item-content h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.gallery-item-details {
+  font-size: 0.9rem;
+  color: var(--secondary-accent-color);
+  margin-bottom: 1rem;
+}
+
+.gallery-item-details span {
+  display: block;
 }
 
 /* ============================ */
 /* 13. Rentals Page */
 /* ============================ */
+.rentals-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.rentals-content p {
+  margin-bottom: 2rem;
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+}
+
+.pricing-table th,
+.pricing-table td {
+  text-align: left;
+  padding: 1rem;
+  border-bottom: 1px solid var(--subtle-border-color);
+}
+
+.pricing-table th {
+  font-family: var(--font-heading);
+  color: var(--primary-accent-color);
+}
+
+.rentals-image-container {
+  position: sticky;
+  top: 120px; /* Adjust based on header height */
+}
+
+.rentals-image-container img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
 .rentals-content ul {
   list-style: none;
   padding: 0;
+  margin-top: 2rem;
 }
 
 .rentals-content li {
@@ -595,16 +693,92 @@ main {
 /* ============================ */
 /* 14. Contact Page */
 /* ============================ */
-.contact-info {
+.contact-container {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  text-align: left;
-  max-width: 400px;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 3rem;
+  align-items: flex-start;
 }
 
-.contact-info p {
-  margin: 0;
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-info-item {
+  line-height: 1.6;
+}
+
+.contact-info-item strong {
+  color: var(--primary-accent-color);
+}
+
+.contact-info-item a {
+  text-decoration: underline;
+  text-decoration-color: var(--subtle-border-color);
+}
+
+.map-and-form .map-container {
+  width: 100%;
+  height: 300px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--subtle-border-color);
+}
+
+.map-and-form .map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contact-form h2 {
+  margin-top: 0;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--subtle-border-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-accent-color);
+}
+
+.submit-button {
+  display: inline-block;
+  background-color: var(--primary-accent-color);
+  color: white;
+  padding: 0.8rem 2rem;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+  background-color: var(--secondary-accent-color);
+  color: white;
 }
 
 /* ============================ */
@@ -715,12 +889,47 @@ footer p {
     grid-column: 1;
     margin-top: -4rem; /* Overlap from bottom */
     margin-left: 0;
+    padding: 1.5rem;
   }
 
   .about-image {
     grid-row: 1;
     grid-column: 1;
     margin-left: 0;
+  }
+
+  .service-item {
+    grid-template-columns: 1fr;
+  }
+
+  .service-item .service-image,
+  .service-item:nth-child(even) .service-image {
+    grid-column: 1;
+    grid-row: 1;
+    height: 250px;
+  }
+
+  .service-item .service-text,
+  .service-item:nth-child(even) .service-text {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: -2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .rentals-container {
+    grid-template-columns: 1fr;
+  }
+
+  .rentals-image-container {
+    position: relative;
+    top: 0;
+    margin-top: 2rem;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
   }
 
   /* Mobile Home Page Improvements */
