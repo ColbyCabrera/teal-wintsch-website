@@ -274,8 +274,7 @@ main {
 .page {
   display: none;
   padding: 0rem 0rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  margin: 0 0;
   opacity: 0;
   animation: fadeIn 0.8s forwards;
 }
@@ -311,7 +310,6 @@ main {
   height: 80vh;
   display: flex;
   align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
 
@@ -338,9 +336,8 @@ main {
   /* Softer, warmer gradient that reveals more of the image */
   background: linear-gradient(
     to top,
-    rgba(251, 250, 245, 0.9) 0%,
-    /* Fade to background color */ rgba(77, 66, 53, 0.05) 50%,
-    rgba(77, 66, 53, 0.1) 100%
+    rgba(251, 250, 245, 1) 0%,
+    rgb(255, 249, 243) 100%
   );
   z-index: 2;
 }
@@ -350,10 +347,20 @@ main {
   z-index: 3;
   max-width: 800px;
   padding: 2rem;
+  margin-left: 5%;
   animation: heroFadeIn 1.2s ease-out;
   text-align: left; /* Align text to the left for a more classic feel */
-  margin-left: -20%; /* Offset to the left */
+}
 
+.hero-img {
+  position: relative;
+  top: 0%;
+  height: 100%;
+  min-width: 100%;
+  object-fit: cover;
+  left: -4 0px;
+  opacity: 0.1;
+  filter: blur(8px);
 }
 
 .hero-title {

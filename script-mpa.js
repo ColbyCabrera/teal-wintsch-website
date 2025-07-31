@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Parallax effect for hero image (only on home page)
-  const heroImg = document.querySelector(".hero img");
+  const heroImg = document.querySelector(".hero-img");
   if (heroImg) {
     window.addEventListener("scroll", () => {
       const scrolled = window.pageYOffset;
