@@ -393,13 +393,14 @@ main {
 
 .cta-container {
   position: relative;
+  max-width: fit-content;
   display: inline-block;
 }
 
 .f-hole-svg {
   position: absolute;
   left: 50%;
-  top: 22px; /* Adjusted to position above the button */
+  top: 23px; /* Adjusted to position above the button */
   height: 50px;
   opacity: 0;
   transform: translateX(-50%) rotate(66deg);
