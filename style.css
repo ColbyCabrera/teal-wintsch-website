@@ -1048,7 +1048,7 @@ body.nav-open {
   }
 
   .section-title {
-    font-size: 2rem;
+    font-size: 3rem;
   }
 
   .preview-cards {
@@ -1077,6 +1077,10 @@ body.nav-open {
 
   .hero-img {
     filter: blur(5px);
+  }
+
+  .section-title {
+    font-size: 2.5rem; /* Smaller section title for mobile */
   }
 }
 
