@@ -391,6 +391,31 @@ main {
   flex-wrap: wrap;
 }
 
+.cta-container {
+  position: relative;
+  display: inline-block;
+}
+
+.f-hole-svg {
+  position: absolute;
+  left: 50%;
+  top: 15px; /* Adjusted to position above the button */
+  height: 50px;
+  opacity: 0;
+  transform: translateX(-50%) rotate(66deg);
+  transform-origin: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  /* This filter approximates the --primary-accent-color */
+  filter: invert(22%) opacity(0.8) sepia(21%) saturate(2449%) hue-rotate(325deg)
+    brightness(92%) contrast(93%);
+  pointer-events: none;
+}
+
+.cta-container:hover .f-hole-svg {
+  opacity: 1;
+  transform: translateX(-50%) rotate(66deg) scale(0.7);
+}
+
 /* Removing the old .cta-button styles and replacing with a more elegant link style */
 .cta-button {
   display: inline-block;
@@ -405,32 +430,16 @@ main {
   font-size: 1rem;
 }
 
-.cta-button::after {
-  content: "→";
-  position: absolute;
-  right: -20px;
-  opacity: 0;
-  transition: all 0.3s ease;
-}
-
-.cta-button:hover::after {
-  right: -30px;
-  opacity: 1;
-}
-
 .cta-button.primary,
 .cta-button.secondary {
-  background-color: transparent;
-  color: var(--primary-accent-color);
+  background: none;
   border: none;
-  padding: 0.5rem 0;
-  text-transform: none; /* Use sentence case */
+  padding: 0;
 }
 
 .cta-button.primary:hover,
 .cta-button.secondary:hover {
-  transform: none;
-  box-shadow: none;
+  background: none;
   color: var(--secondary-accent-color);
 }
 
@@ -1007,7 +1016,7 @@ body.nav-open {
 
   .hero-buttons {
     flex-direction: column;
-    gap: 1rem; 
+    gap: 1rem;
   }
 
   .cta-button {
