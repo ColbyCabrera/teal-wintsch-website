@@ -417,21 +417,21 @@ main {
 .f-hole-svg {
   position: absolute;
   left: 50%;
-  top: 23px; /* Adjusted to position above the button */
+  top: 2px; /* Adjusted to position above the button */
   height: 50px;
   opacity: 0;
-  transform: translateX(-50%) rotate(66deg);
+  transform: translateX(-50%) rotate(65deg) scale(2);
   transform-origin: center;
   transition: opacity 0.3s ease, transform 0.3s ease;
   /* This filter approximates the --primary-accent-color */
   filter: invert(22%) opacity(0.8) sepia(21%) saturate(2449%) hue-rotate(325deg)
-    brightness(92%) contrast(93%);
+    brightness(92%) contrast(93%) blur(3px);
   pointer-events: none;
 }
 
 .cta-container:hover .f-hole-svg {
   opacity: 1;
-  transform: translateX(-50%) rotate(66deg) scale(0.7);
+  transform: translateX(-50%) rotate(65deg) scale(3);
 }
 
 /* Removing the old .cta-button styles and replacing with a more elegant link style */
