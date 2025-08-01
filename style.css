@@ -495,6 +495,47 @@ main {
   font-family: var(--font-heading);
 }
 
+.home-gallery {
+  display: grid;
+
+  grid-template-columns: 3fr 2fr 2fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.6rem;
+
+  .text-container {
+    grid-column: 2 / 3;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .image-container {
+    img {
+      height: 100%;
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  .image-container--1 {
+    grid-column: 1/2;
+    grid-row: 1/-1;
+  }
+
+  .image-container--2 {
+    grid-column: 2 / 3;
+  }
+
+  .image-container--3 {
+    grid-column: 3 / -1;
+  }
+  .image-container--3 {
+    grid-row: 2;
+    grid-column: 2 / -1;
+  }
+}
+
 .preview-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
