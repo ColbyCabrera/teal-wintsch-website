@@ -845,15 +845,15 @@ main {
 /* ============================ */
 footer {
   text-align: center;
-  padding: 3rem 2rem;
+  padding: 2.4rem 2rem;
   margin-top: auto;
-  background: linear-gradient(135deg, #584b3a 0%, #8b4513 100%);
+  background-color: var(--secondary-accent-color);
   color: var(--background-color);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .footer-links {
-  margin-bottom: 1rem;
+  margin-bottom: 1.4rem;
 }
 
 .footer-links a {
