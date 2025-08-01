@@ -399,7 +399,7 @@ main {
 .f-hole-svg {
   position: absolute;
   left: 50%;
-  top: 15px; /* Adjusted to position above the button */
+  top: 22px; /* Adjusted to position above the button */
   height: 50px;
   opacity: 0;
   transform: translateX(-50%) rotate(66deg);
@@ -434,7 +434,7 @@ main {
 .cta-button.secondary {
   background: none;
   border: none;
-  padding: 0;
+  padding: 0.8rem 1.5rem;
 }
 
 .cta-button.primary:hover,
