@@ -476,7 +476,7 @@ main {
 /* 9. Home Preview Section */
 /* ============================ */
 .home-preview {
-  padding: 0rem 2rem 2rem;
+  padding: 0rem 3rem 2rem 3rem;
   background-color: var(--background-color);
   position: relative;
   z-index: 10;
