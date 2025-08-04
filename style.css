@@ -637,6 +637,7 @@ main {
   grid-template-rows: 1fr 1fr;
   gap: 0.6rem;
   max-height: 60rem;
+  min-height: 60rem;
 }
 
 .home-gallery .text-container {
@@ -1324,8 +1325,18 @@ body.nav-open {
     aspect-ratio: 4 / 5; /* Use a consistent aspect ratio for all images */
   }
 
+  .home-gallery .gallery-text-overlay {
+    padding: 1.5rem;
+  }
+
   .gallery-text-overlay h3 {
-    font-size: 1.5rem;
+    font-size: 1.8rem; /* Slightly larger for impact on mobile */
+    line-height: 1.2;
+  }
+
+  .gallery-text-overlay p {
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
   }
 
   .hero::before {
