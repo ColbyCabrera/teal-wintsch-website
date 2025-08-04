@@ -496,7 +496,7 @@ main {
 
 .testimonials {
   position: relative;
-  padding: 4rem 3rem;
+  padding: 2rem 3rem 4rem 3rem;
   color: var(--background-color);
   text-align: center;
   background-size: cover;
@@ -1399,6 +1399,18 @@ body.nav-open {
 
   .section-title {
     font-size: 2.5rem; /* Smaller section title for mobile */
+  }
+
+  .testimonials {
+    padding: 2rem 2rem;
+
+    .testimonial {
+      padding-left: 3rem;
+    }
+
+    .testimonial-text {
+      font-size: 1.4rem;
+    }
   }
 }
 
