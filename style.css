@@ -496,7 +496,7 @@ main {
 
 .testimonials {
   position: relative;
-  padding: 6rem 3rem;
+  padding: 4rem 3rem;
   color: var(--background-color);
   text-align: center;
   background-size: cover;
@@ -512,6 +512,7 @@ main {
 .testimonials .section-title {
   color: var(--background-color);
   margin-bottom: 4rem;
+  padding: 0 2rem;
 }
 
 .testimonial-container {
@@ -1137,6 +1138,20 @@ body.nav-open {
 }
 
 @media (max-width: 768px) {
+  .home-preview,
+  .why-choose-us,
+  .testimonials,
+  .luthier-corner {
+    padding: 2rem 2rem;
+    background-color: var(--background-color);
+    position: relative;
+    z-index: 10;
+  }
+
+  .testimonials {
+    padding: 2rem 3rem 3rem 3rem;
+  }
+
   .nav-toggle {
     display: flex;
     flex-direction: column;
