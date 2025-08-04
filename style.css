@@ -479,11 +479,114 @@ main {
 /* ============================ */
 /* 9. Home Preview Section */
 /* ============================ */
-.home-preview {
-  padding: 0rem 3rem 2rem 3rem;
+.home-preview,
+.why-choose-us,
+.testimonials,
+.luthier-corner {
+  padding: 4rem 3rem;
   background-color: var(--background-color);
   position: relative;
   z-index: 10;
+}
+
+.why-choose-us,
+.luthier-corner {
+  background-color: transparent;
+}
+
+.testimonials {
+  background-color: var(--secondary-accent-color);
+  color: var(--background-color);
+  text-align: center;
+}
+
+.testimonials .section-title {
+  color: var(--background-color);
+}
+
+.testimonial-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.testimonial {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.testimonial-text {
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+  font-weight: 700;
+  font-style: normal;
+}
+
+.luthier-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.luthier-image img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.luthier-text .section-title {
+  margin-bottom: 1.5rem;
+}
+
+.luthier-text p {
+  margin-bottom: 2rem;
+}
+
+.cta-contact {
+  text-align: center;
+  padding: 5rem 3rem;
+}
+
+.cta-contact p {
+  max-width: 600px;
+  margin: 0 auto 2.5rem auto;
+  line-height: 1.8;
+}
+
+.cta-button-solid {
+  display: inline-block;
+  background-color: var(--primary-accent-color);
+  color: white;
+  padding: 1rem 2.5rem;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  border-radius: 2px;
+}
+
+.cta-button-solid:hover {
+  background-color: var(--secondary-accent-color);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.home-preview {
+  padding-top: 0;
 }
 
 .container {
@@ -1145,6 +1248,31 @@ body.nav-open {
     padding-bottom: 3rem;
   }
 
+  .home-gallery {
+    grid-template-columns: 1fr; /* Switch to a single, elegant column */
+    gap: 1rem; /* Add a bit of space between stacked images */
+  }
+
+  /* Reset all desktop grid placements and remove fixed heights */
+  .home-gallery .image-container--1,
+  .home-gallery .image-container--2,
+  .home-gallery .image-container--3 {
+    grid-column: auto;
+    grid-row: auto;
+    height: auto;
+  }
+
+  /* Apply a consistent, fluid aspect ratio for a modern, responsive feel */
+  .home-gallery .image-container--1,
+  .home-gallery .image-container--2,
+  .home-gallery .image-container--3 {
+    aspect-ratio: 4 / 5; /* Use a consistent aspect ratio for all images */
+  }
+
+  .gallery-text-overlay h3 {
+    font-size: 1.5rem;
+  }
+
   .hero::before {
     background-attachment: scroll; /* Disable parallax on mobile for performance */
   }
@@ -1180,6 +1308,24 @@ body.nav-open {
 
   .preview-card {
     padding: 1.5rem;
+  }
+
+  .testimonial-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .luthier-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .luthier-image {
+    order: 1;
+  }
+
+  .luthier-text {
+    order: 2;
   }
 }
 
