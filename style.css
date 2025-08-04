@@ -111,8 +111,12 @@
 body {
   font-family: var(--font-body);
   background-color: var(--background-color);
-  /* Subtle texture to evoke paper or wood grain */
-  background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%239C92AC" fill-opacity="0.03"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+  /* Subtle texture */
+  background-image: linear-gradient(
+      oklab(98.449% -0.00085 0.00652 / 0.992),
+      oklab(98.449% -0.00085 0.00652 / 0.992)
+    ),
+    url("/images/sheet-music.png"); /* Placeholder for texture image */
   color: var(--text-color);
   margin: 0;
   padding: 0;
@@ -509,13 +513,91 @@ main {
   }
 
   .image-container {
+    position: relative;
+    overflow: hidden;
+
     img {
       height: 100%;
       width: 100%;
       display: block;
       object-fit: cover;
       object-position: center;
+      transition: transform 0.4s ease;
     }
+  }
+
+  .image-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--secondary-accent-color);
+    opacity: 0.15;
+    transition: opacity 0.4s ease;
+    pointer-events: none; /* Allow hover on the image */
+  }
+
+  .image-container:hover::after {
+    opacity: 0;
+  }
+
+  .image-container:hover img {
+    transform: scale(1.05);
+  }
+
+  .gallery-text-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(
+      to top,
+      rgba(40, 30, 20, 0.85) 0%,
+      rgba(40, 30, 20, 0) 100%
+    );
+    color: var(--background-color);
+    transform: translateY(0);
+    transition: background-color 0.3s ease;
+    z-index: 2;
+  }
+
+  .image-container:hover .gallery-text-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(40, 30, 20, 0.95) 0%,
+      rgba(40, 30, 20, 0) 100%
+    );
+  }
+
+  .gallery-text-overlay h3 {
+    color: var(--background-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .gallery-text-overlay p {
+    color: rgba(251, 250, 245, 0.9);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .gallery-text-overlay .cta-button {
+    color: var(--background-color);
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+
+  .gallery-text-overlay .cta-button::after {
+    background-color: var(--background-color);
   }
 
   .image-container--1 {
