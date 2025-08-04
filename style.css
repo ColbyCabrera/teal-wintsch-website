@@ -607,6 +607,7 @@ main {
   grid-template-columns: 3fr 2fr 2fr;
   grid-template-rows: 1fr 1fr;
   gap: 0.6rem;
+  max-height: 60rem;
 }
 
 .home-gallery .text-container {
@@ -651,28 +652,23 @@ main {
 }
 
 .home-gallery .gallery-text-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: 2rem;
   background: linear-gradient(
-    to top,
-    rgba(40, 30, 20, 0.85) 0%,
+    to bottom,
+    rgba(40, 30, 20, 0) 0%,
+    rgba(59, 34, 34, 0.8) 40%,
+    rgba(59, 34, 34, 0.9) 50%,
+    rgba(59, 34, 34, 0.8) 40%,
     rgba(40, 30, 20, 0) 100%
   );
   color: var(--background-color);
   transform: translateY(0);
   transition: background-color 0.3s ease;
   z-index: 2;
-}
-
-.home-gallery .image-container:hover .gallery-text-overlay {
-  background: linear-gradient(
-    to top,
-    rgba(40, 30, 20, 0.95) 0%,
-    rgba(40, 30, 20, 0) 100%
-  );
 }
 
 .home-gallery .gallery-text-overlay h3 {
@@ -706,6 +702,10 @@ main {
 .home-gallery .image-container--1 {
   grid-column: 1/2;
   grid-row: 1/-1;
+  display: grid;
+}
+.home-gallery .image-container--1 img {
+  grid-area: 1/1;
 }
 
 .home-gallery .image-container--2 {
