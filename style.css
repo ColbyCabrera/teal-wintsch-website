@@ -298,7 +298,7 @@ main {
 
 .page-title {
   text-align: center;
-  font-size: 2.5rem;
+  font-size: 4rem;
   margin-bottom: 2rem;
 }
 
@@ -805,15 +805,17 @@ main {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 2rem;
+  gap: 3rem;
   position: relative;
+  padding: 3rem;
+  min-height: 40rem;
 }
 
 .about-text {
   grid-column: 1 / 2;
   grid-row: 1;
-  padding: 2rem;
   z-index: 2;
+  height: 100%;
 }
 
 .about-text p {
@@ -834,16 +836,21 @@ main {
   font-size: 0.9rem;
   color: var(--secondary-accent-color);
 }
+.about-image-container {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
 
 .about-image {
-  grid-column: 2 / 3;
-  grid-row: 1;
-  border-radius: 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  z-index: 1;
-  margin-left: -4rem; /* Overlap effect */
-  height: 100%;
   object-fit: cover;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  max-height: 40rem;
 }
 
 /* ============================ */
