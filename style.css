@@ -1314,36 +1314,35 @@ body.nav-open {
     grid-template-columns: 1fr; /* Switch to a single, elegant column */
     gap: 1rem; /* Add a bit of space between stacked images */
     max-height: none;
+    min-height: 0;
   }
 
   /* Reset all desktop grid placements and remove fixed heights */
   .home-gallery .image-container--1,
   .home-gallery .image-container--2,
-  .home-gallery .image-container--3 {
+  .home-gallery .image-container--3,
+  .home-gallery .image-container--4 {
     grid-column: auto;
     grid-row: auto;
     height: auto;
+    aspect-ratio: 4/5;
   }
 
-  /* Apply a consistent, fluid aspect ratio for a modern, responsive feel */
-  .home-gallery .image-container--1,
-  .home-gallery .image-container--2,
-  .home-gallery .image-container--3 {
-    aspect-ratio: 4 / 5; /* Use a consistent aspect ratio for all images */
-  }
+  .home-gallery {
+    .gallery-text-overlay {
+      padding: 1.5rem;
+    }
 
-  .home-gallery .gallery-text-overlay {
-    padding: 1.5rem;
-  }
+    .gallery-text-overlay h3 {
+      font-size: 1.8rem; /* Slightly larger for impact on mobile */
+      line-height: 1.2;
+      margin-top: 0;
+    }
 
-  .gallery-text-overlay h3 {
-    font-size: 1.8rem; /* Slightly larger for impact on mobile */
-    line-height: 1.2;
-  }
-
-  .gallery-text-overlay p {
-    font-size: 1rem;
-    margin-bottom: 1.2rem;
+    .gallery-text-overlay p {
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+    }
   }
 
   .hero::before {
@@ -1383,10 +1382,16 @@ body.nav-open {
     border-left: none;
     border-top: 1px solid var(--subtle-border-color);
     padding-top: 2rem;
+    padding-left: 0;
   }
 
   .wcu-item:first-child {
     border-top: none;
+    padding-top: 0;
+  }
+
+  .testimonials {
+    padding-bottom: 5rem;
   }
 
   .testimonial-container {
@@ -1430,8 +1435,33 @@ body.nav-open {
     font-size: 2.5rem; /* Smaller section title for mobile */
   }
 
+  .home-gallery {
+    gap: 2rem;
+
+    .gallery-text-overlay {
+      padding: 2rem;
+      background-image: linear-gradient(
+        to bottom,
+        rgba(40, 30, 20, 0.5) 0%,
+        rgba(59, 34, 34, 0.9) 50%,
+        rgba(40, 30, 20, 0.6) 100%
+      );
+    }
+
+    .gallery-text-overlay h3 {
+      display: none;
+      line-height: 1.2;
+    }
+
+    .gallery-text-overlay p {
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+      margin-top: 0;
+    }
+  }
+
   .testimonials {
-    padding: 2rem 2rem;
+    padding: 2rem 2rem 5rem 2rem;
 
     .testimonial {
       padding-left: 3rem;
