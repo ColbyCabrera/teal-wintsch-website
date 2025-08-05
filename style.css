@@ -836,6 +836,7 @@ main {
   font-size: 0.9rem;
   color: var(--secondary-accent-color);
 }
+
 .about-image-container {
   grid-column: 2 / -1;
   grid-row: 1;
