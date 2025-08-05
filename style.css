@@ -1145,7 +1145,8 @@ body.nav-open {
   .home-preview,
   .why-choose-us,
   .testimonials,
-  .luthier-corner {
+  .luthier-corner,
+  .cta-contact {
     padding: 2rem 2rem;
     background-color: var(--background-color);
     position: relative;
