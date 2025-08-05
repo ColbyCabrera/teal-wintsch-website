@@ -821,6 +821,7 @@ main {
 }
 
 .about-text p {
+  margin-top: 0;
   margin-bottom: 1.5rem;
 }
 
@@ -1200,11 +1201,14 @@ body.nav-open {
   .why-choose-us,
   .testimonials,
   .luthier-corner,
-  .cta-contact {
+  .cta-contact,
+  .about-content {
     padding: 2rem 2rem;
-    background-color: var(--background-color);
-    position: relative;
-    z-index: 10;
+  }
+
+  .page-title {
+    padding: 0 2rem;
+    text-align: left;
   }
 
   .image-container--3 {
