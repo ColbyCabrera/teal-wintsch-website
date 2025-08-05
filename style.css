@@ -773,6 +773,7 @@ main {
 
 .wcu-item:first-child {
   border-left: none;
+  padding-left: 0;
 }
 
 .wcu-number {
