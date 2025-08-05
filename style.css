@@ -864,6 +864,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 4rem;
+  padding: 3rem;
 }
 
 .service-item {
@@ -1202,7 +1203,8 @@ body.nav-open {
   .testimonials,
   .luthier-corner,
   .cta-contact,
-  .about-content {
+  .about-content,
+  .service-item-container {
     padding: 2rem 2rem;
   }
 
