@@ -1466,6 +1466,20 @@ body.nav-open {
 }
 
 @media (max-width: 480px) {
+  .home-preview,
+  .why-choose-us,
+  .testimonials,
+  .luthier-corner,
+  .cta-contact,
+  .about-content,
+  .service-item-container {
+    padding: 1.4rem;
+  }
+
+  .page-title {
+    padding: 0 1.4rem;
+  }
+
   .hero {
     min-height: 60vh;
     max-height: 100svh;
