@@ -576,8 +576,13 @@ main {
   object-fit: cover;
 }
 
+.luthier-text {
+  height: 100%;
+}
+
 .luthier-text .section-title {
   margin-bottom: 1.5rem;
+  margin-top: 0;
 }
 
 .luthier-text p {
