@@ -274,6 +274,12 @@ main {
   flex-grow: 1;
 }
 
+.content-page main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
 #home {
   padding-top: 0; /* Override for home page */
 }
