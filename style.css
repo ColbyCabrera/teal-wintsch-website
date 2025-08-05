@@ -709,7 +709,7 @@ main {
 
 .home-gallery .gallery-text-overlay h3 {
   color: rgba(251, 250, 245, 0.9);
-  margin-bottom: 0.5rem;
+  margin: 0.5rem 0;
   font-size: 3rem;
   line-height: normal;
   font-weight: 700;
