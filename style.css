@@ -848,6 +848,13 @@ main {
 .about-credentials {
   font-size: 0.9rem;
   color: var(--secondary-accent-color);
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 0;
+    margin-bottom: 1.4rem;
+  }
 }
 
 .about-image-container {
