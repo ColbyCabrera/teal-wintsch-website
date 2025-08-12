@@ -83,4 +83,33 @@ document.addEventListener("DOMContentLoaded", () => {
       link.classList.remove("active");
     }
   });
+
+  // Sales page category tab switching
+  const salesTabs = document.querySelectorAll(".sales-tab");
+  const instrumentCategories = document.querySelectorAll(
+    ".instrument-category"
+  );
+  if (salesTabs.length) {
+    salesTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (tab.classList.contains("active")) return;
+        const target = tab.getAttribute("data-category");
+        // Update tabs
+        salesTabs.forEach((t) => {
+          t.classList.toggle("active", t === tab);
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        // Update panels
+        instrumentCategories.forEach((panel) => {
+          const match = panel.getAttribute("data-category") === target;
+          panel.classList.toggle("active", match);
+          if (match) {
+            panel.removeAttribute("hidden");
+          } else {
+            panel.setAttribute("hidden", "");
+          }
+        });
+      });
+    });
+  }
 });

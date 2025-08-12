@@ -611,7 +611,7 @@ main {
 }
 
 .cta-contact .section-title {
-margin-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .cta-button-solid {
@@ -985,6 +985,127 @@ margin-bottom: 1.5rem;
 
 .gallery-item-details span {
   display: block;
+}
+
+/* Sales page enhancements */
+.sales-tabs {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0 2.5rem;
+}
+.sales-tab {
+  background: transparent;
+  border: 1px solid var(--subtle-border-color);
+  padding: 0.7rem 1.4rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border-radius: 40px;
+  color: var(--secondary-accent-color);
+  transition: all 0.3s ease;
+}
+.sales-tab:hover {
+  color: var(--primary-accent-color);
+  border-color: var(--primary-accent-color);
+}
+.sales-tab.active {
+  background: var(--primary-accent-color);
+  color: var(--background-color);
+  border-color: var(--primary-accent-color);
+}
+.instrument-categories {
+  margin-top: 1rem;
+}
+.instrument-category {
+  animation: fadeIn 0.5s ease;
+}
+.instrument-grid {
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+.instrument-card {
+  background: var(--background-color);
+  border: 1px solid var(--subtle-border-color);
+  padding: 1.5rem 1.5rem 2rem;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.instrument-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(140, 56, 56, 0.06),
+    rgba(106, 93, 77, 0.04)
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.instrument-card:hover::before {
+  opacity: 1;
+}
+.instrument-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+.instrument-images figure {
+  margin: 0;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 8px;
+  position: relative;
+  background: #f2eee7;
+}
+.instrument-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+.instrument-images figure:hover img {
+  transform: scale(1.06);
+}
+.instrument-info h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+}
+.instrument-meta {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: var(--secondary-accent-color);
+  margin: 0 0 0.8rem;
+}
+.instrument-info p {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.instrument-category:not(.active) {
+  display: none;
+}
+@media (max-width: 640px) {
+  .instrument-images {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .instrument-grid {
+    gap: 2rem;
+  }
+  .sales-tabs {
+    flex-wrap: wrap;
+  }
 }
 
 /* ============================ */
