@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   // Scroll-triggered animations
   const scrollElements = document.querySelectorAll(
-    ".card, .gallery-item, .about-text, .about-image, .rentals-content, .contact-info, .preview-card, .service-item, .rentals-image-container, .map-and-form"
+    ".card, .gallery-item, .about-text, .about-image, .rentals-content, .contact-info, .preview-card, .rentals-image-container, .map-and-form"
   );
 
   const elementInView = (el, dividend = 1) => {
