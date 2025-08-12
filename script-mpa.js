@@ -89,26 +89,126 @@ document.addEventListener("DOMContentLoaded", () => {
   const instrumentCategories = document.querySelectorAll(
     ".instrument-category"
   );
+
+  const getPanelForTab = (tab) => {
+    const cat = tab.getAttribute("data-category");
+    if (!cat) {
+      console.warn("[Sales Tabs] Tab missing data-category attribute:", tab);
+      return null;
+    }
+    const panel =
+      document.querySelector(`#tabpanel-${cat}`) ||
+      document.querySelector(`.instrument-category[data-category="${cat}"]`);
+    if (!panel) {
+      console.warn("[Sales Tabs] No matching panel for category:", cat);
+      return null;
+    }
+    return panel;
+  };
+
+  const setPanelVisibility = (panel, active) => {
+    panel.classList.toggle("active", active);
+    if (active) {
+      panel.removeAttribute("hidden");
+      panel.setAttribute("aria-hidden", "false");
+    } else {
+      panel.setAttribute("hidden", "");
+      panel.setAttribute("aria-hidden", "true");
+    }
+  };
+
+  const activateTab = (tab) => {
+    const panel = getPanelForTab(tab);
+    if (!panel) return; // guard
+    // Update tabs selection state
+    salesTabs.forEach((t) => {
+      const isActive = t === tab;
+      t.classList.toggle("active", isActive);
+      t.setAttribute("aria-selected", isActive ? "true" : "false");
+      t.setAttribute("tabindex", isActive ? "0" : "-1");
+    });
+    // Update panels
+    instrumentCategories.forEach((p) => setPanelVisibility(p, p === panel));
+  };
+
+  const initTabs = () => {
+    if (!salesTabs.length) return;
+    // Ensure roles & ids
+    salesTabs.forEach((tab) => {
+      if (!tab.id)
+        tab.id =
+          "tab-" +
+          (tab.getAttribute("data-category") ||
+            Math.random().toString(36).slice(2));
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("type", "button");
+      const cat = tab.getAttribute("data-category");
+      if (cat) tab.setAttribute("aria-controls", `tabpanel-${cat}`);
+    });
+    instrumentCategories.forEach((panel) => {
+      panel.setAttribute("role", "tabpanel");
+      const cat = panel.getAttribute("data-category");
+      if (cat) panel.id = panel.id || `tabpanel-${cat}`;
+      // Link back via aria-labelledby if possible
+      const tab = Array.from(salesTabs).find(
+        (t) => t.getAttribute("data-category") === cat
+      );
+      if (tab) panel.setAttribute("aria-labelledby", tab.id);
+    });
+    // Determine active tab (class .active) else default first
+    let activeTab =
+      Array.from(salesTabs).find((t) => t.classList.contains("active")) ||
+      salesTabs[0];
+    salesTabs.forEach((t) => {
+      const isActive = t === activeTab;
+      t.setAttribute("aria-selected", isActive ? "true" : "false");
+      t.setAttribute("tabindex", isActive ? "0" : "-1");
+    });
+    instrumentCategories.forEach((panel) => {
+      const isActive =
+        panel.getAttribute("data-category") ===
+        activeTab.getAttribute("data-category");
+      setPanelVisibility(panel, isActive);
+    });
+  };
+
   if (salesTabs.length) {
+    initTabs();
+
     salesTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        if (tab.classList.contains("active")) return;
-        const target = tab.getAttribute("data-category");
-        // Update tabs
-        salesTabs.forEach((t) => {
-          t.classList.toggle("active", t === tab);
-          t.setAttribute("aria-selected", t === tab ? "true" : "false");
-        });
-        // Update panels
-        instrumentCategories.forEach((panel) => {
-          const match = panel.getAttribute("data-category") === target;
-          panel.classList.toggle("active", match);
-          if (match) {
-            panel.removeAttribute("hidden");
-          } else {
-            panel.setAttribute("hidden", "");
-          }
-        });
+        if (tab.getAttribute("aria-selected") === "true") return;
+        activateTab(tab);
+        tab.focus();
+      });
+
+      tab.addEventListener("keydown", (e) => {
+        const key = e.key;
+        const tabsArray = Array.from(salesTabs);
+        const currentIndex = tabsArray.indexOf(tab);
+        let targetIndex = null;
+        if (key === "ArrowRight")
+          targetIndex = (currentIndex + 1) % tabsArray.length;
+        else if (key === "ArrowLeft")
+          targetIndex =
+            (currentIndex - 1 + tabsArray.length) % tabsArray.length;
+        else if (key === "Home") targetIndex = 0;
+        else if (key === "End") targetIndex = tabsArray.length - 1;
+        else if (key === "Enter" || key === " ") {
+          e.preventDefault();
+          // Activate currently focused tab
+          activateTab(tab);
+          return;
+        }
+        if (targetIndex !== null) {
+          e.preventDefault();
+          const targetTab = tabsArray[targetIndex];
+          // Move focus only (do not activate yet)
+          salesTabs.forEach((t) =>
+            t.setAttribute("tabindex", t === targetTab ? "0" : "-1")
+          );
+          targetTab.focus();
+        }
       });
     });
   }

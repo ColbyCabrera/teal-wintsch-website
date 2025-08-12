@@ -44,19 +44,31 @@
         </p>
 
         <div class="sales-section">
-          <div class="sales-tabs" role="tablist">
+          <div
+            class="sales-tabs"
+            role="tablist"
+            aria-label="Instrument categories"
+          >
             <button
               class="sales-tab active"
+              id="tab-violins"
               role="tab"
+              type="button"
               aria-selected="true"
+              aria-controls="tabpanel-violins"
+              tabindex="0"
               data-category="violins"
             >
               Violins
             </button>
             <button
               class="sales-tab"
+              id="tab-cellos"
               role="tab"
+              type="button"
               aria-selected="false"
+              aria-controls="tabpanel-cellos"
+              tabindex="-1"
               data-category="cellos"
             >
               Cellos
@@ -67,8 +79,11 @@
             <!-- Violins Category -->
             <div
               class="instrument-category active"
+              id="tabpanel-violins"
               data-category="violins"
               role="tabpanel"
+              aria-labelledby="tab-violins"
+              tabindex="-1"
             >
               <div class="instrument-grid">
                 <article class="instrument-card" data-scroll-animate>
@@ -150,8 +165,10 @@
             <!-- Cellos Category -->
             <div
               class="instrument-category"
+              id="tabpanel-cellos"
               data-category="cellos"
               role="tabpanel"
+              aria-labelledby="tab-cellos"
               hidden
             >
               <div class="instrument-grid">
