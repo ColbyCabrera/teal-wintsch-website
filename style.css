@@ -929,10 +929,19 @@ main {
 /* ============================ */
 /* 12. Sales Page */
 /* ============================ */
+.sales-section {
+  padding: 3rem;
+}
+
+.sales-section .page-title {
+  padding: 0;
+}
+
 .subheading {
   text-align: center;
   font-size: 1.2rem;
   margin-bottom: 2rem;
+  margin-top: 0rem;
 }
 
 .gallery {
@@ -1023,7 +1032,7 @@ main {
 .instrument-grid {
   display: grid;
   gap: 3rem;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 .instrument-card {
   background: var(--background-color);
@@ -1345,6 +1354,7 @@ body.nav-open {
   .luthier-corner,
   .cta-contact,
   .about-content,
+  .sales-section,
   .service-item-container {
     padding: 2rem 2rem;
   }
