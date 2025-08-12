@@ -605,9 +605,13 @@ main {
 }
 
 .cta-contact p {
-  max-width: 700px;
+  max-width: 65ch;
   margin: 0 0 2.5rem 0;
   line-height: 1.8;
+}
+
+.cta-contact .section-title {
+margin-bottom: 1.5rem;
 }
 
 .cta-button-solid {
