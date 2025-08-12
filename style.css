@@ -933,15 +933,11 @@ main {
   padding: 3rem;
 }
 
-.sales-section .page-title {
-  padding: 0;
-}
-
-.subheading {
+.sales-subheading {
   text-align: center;
   font-size: 1.2rem;
-  margin-bottom: 2rem;
-  margin-top: 0rem;
+  padding: 0 2rem;
+  margin: 0;
 }
 
 .gallery {
@@ -1360,6 +1356,11 @@ body.nav-open {
   }
 
   .page-title {
+    padding: 0 2rem;
+    text-align: left;
+  }
+
+  .sales-subheading {
     padding: 0 2rem;
     text-align: left;
   }
