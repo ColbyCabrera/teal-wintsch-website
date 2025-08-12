@@ -303,10 +303,13 @@ main {
 
 .page-title {
   text-align: center;
+  text-wrap: balance;
   padding: 0 2rem;
   font-size: 4rem;
   margin-bottom: 2rem;
   line-height: normal;
+  word-break: break-word; /* Ensures long words break correctly */
+  hyphens: auto;
 }
 
 /* ============================ */
