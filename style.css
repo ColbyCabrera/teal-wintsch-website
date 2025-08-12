@@ -1359,7 +1359,7 @@ body.nav-open {
   }
 
   .page-title {
-    padding: 0 2rem;
+    padding: 0 4rem 0rem 2rem;
     text-align: left;
   }
 
@@ -1632,7 +1632,7 @@ body.nav-open {
   }
 
   .page-title {
-    padding: 0 1.4rem;
+    padding: 0 3rem 0 1.4rem;
   }
 
   .hero {
