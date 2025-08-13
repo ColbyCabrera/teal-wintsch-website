@@ -919,6 +919,7 @@ main {
 .service-text {
   grid-column: 1;
   padding: 2rem;
+  border-radius: 8px;
   background: rgba(251, 250, 245, 0.9);
   border: 1px solid var(--subtle-border-color);
 }
