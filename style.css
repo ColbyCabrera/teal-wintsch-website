@@ -1048,7 +1048,7 @@ main {
   grid-template-columns: repeat(1, 1fr);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1600px) {
   .instrument-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1076,7 +1076,11 @@ main {
 .instrument-images {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
+  gap: 0.8rem;
+
+  @media (max-width: 640px) {
+    gap: 0.4rem;
+  }
 }
 
 .instrument-images figure {
