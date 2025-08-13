@@ -187,6 +187,10 @@ header {
   z-index: 1002; /* Ensure it's above the nav menu */
   /* Add padding to center the icon bars */
   padding-top: 5px;
+
+  @media (max-width: 480px) {
+    right: 1.4rem;
+  }
 }
 
 .nav-toggle .icon-bar {
@@ -207,9 +211,15 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: 1rem 3rem;
+
+  @media (max-width: 768px) {
+    padding: 1rem 2rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem 0rem 1rem 1.4rem;
+  }
 }
 
 .logo {
