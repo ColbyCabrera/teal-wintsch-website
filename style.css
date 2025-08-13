@@ -1007,7 +1007,11 @@ main {
 .sales-tabs {
   display: flex;
   gap: 1rem;
-  margin: 2rem 0 2.5rem;
+  margin: 2rem 0 2rem;
+
+  @media (max-width: 640px) {
+    flex-wrap: wrap;
+  }
 }
 
 .sales-tab {
@@ -1383,7 +1387,8 @@ body.nav-open {
     padding: 2rem 2rem;
   }
 
-  .page-title {
+  .page-title,
+  .sales-subheading {
     padding: 0 4rem 0rem 2rem;
     text-align: left;
   }
@@ -1652,11 +1657,13 @@ body.nav-open {
   .luthier-corner,
   .cta-contact,
   .about-content,
+  .sales-section,
   .service-item-container {
     padding: 1.4rem;
   }
 
-  .page-title {
+  .page-title,
+  .sales-subheading {
     padding: 0 3rem 0 1.4rem;
   }
 
