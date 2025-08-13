@@ -151,6 +151,7 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
+  border-radius: 8px;
 }
 
 /* Smooth scrolling */
@@ -660,7 +661,7 @@ main {
   display: grid;
   grid-template-columns: 3fr 2fr 2fr;
   grid-template-rows: 1fr 1fr;
-  gap: 0.6rem;
+  gap: 0.8rem;
   max-height: 60rem;
   min-height: 60rem;
 }
@@ -674,6 +675,7 @@ main {
 .home-gallery .image-container {
   position: relative;
   overflow: hidden;
+  border-radius: 8px;
 }
 
 .home-gallery .image-container img {
