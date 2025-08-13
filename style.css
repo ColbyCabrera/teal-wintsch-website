@@ -1521,13 +1521,24 @@ body.nav-open {
     height: 250px;
   }
 
+  .service-image {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
   .service-item .service-text,
   .service-item:nth-child(even) .service-text {
     grid-column: 1;
     grid-row: 2;
-    margin-top: -2rem;
     position: relative;
     z-index: 2;
+    border: none;
+  }
+
+  .service-item {
+    gap: 0;
+    border: 1px solid var(--subtle-border-color);
+    border-radius: 8px;
   }
 
   .rentals-container {
