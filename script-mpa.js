@@ -16,35 +16,27 @@ document.addEventListener("DOMContentLoaded", () => {
     ".card, .gallery-item, .about-text, .about-image, .rentals-content, .contact-info, .preview-card, .rentals-image-container, .map-and-form"
   );
 
-  const elementInView = (el, dividend = 1) => {
-    const elementTop = el.getBoundingClientRect().top;
-    return (
-      elementTop <=
-      (window.innerHeight || document.documentElement.clientHeight) / dividend
-    );
-  };
-
-  const displayScrollElement = (element) => {
-    element.classList.add("visible");
-  };
-
-  const handleScrollAnimation = () => {
-    scrollElements.forEach((el) => {
-      if (elementInView(el, 1.25)) {
-        displayScrollElement(el);
-      }
-    });
-  };
-
   // Add class to elements for animation
   scrollElements.forEach((el) => el.classList.add("scroll-animate"));
 
-  window.addEventListener("scroll", () => {
-    handleScrollAnimation();
-  });
+  const scrollObserverOptions = {
+    root: null,
+    rootMargin: "0px",
+    threshold: 0.15
+  };
 
-  // Initial check
-  handleScrollAnimation();
+  const scrollObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target); // Only animate once
+      }
+    });
+  }, scrollObserverOptions);
+
+  scrollElements.forEach((el) => {
+    scrollObserver.observe(el);
+  });
 
   // Function to dynamically assign view transition names
   const assignTransitionNames = (selector, prefix) => {
@@ -63,10 +55,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // Parallax effect for hero image (only on home page)
   const heroImg = document.querySelector(".hero-img");
   if (heroImg) {
+    let ticking = false;
     window.addEventListener("scroll", () => {
-      const scrolled = window.pageYOffset;
-      if (scrolled < window.innerHeight) {
-        heroImg.style.transform = `translateY(${scrolled * 0.5}px)`;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.pageYOffset;
+          if (scrolled < window.innerHeight) {
+            heroImg.style.transform = `translateY(${scrolled * 0.5}px)`;
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     });
   }
