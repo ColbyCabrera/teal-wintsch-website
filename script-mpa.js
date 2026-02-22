@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const scrolled = window.pageYOffset;
+          const scrolled = window.scrollY;
           if (scrolled < window.innerHeight) {
             heroImg.style.transform = `translateY(${scrolled * 0.5}px)`;
           }
