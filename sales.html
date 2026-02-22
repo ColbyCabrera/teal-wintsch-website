@@ -1,559 +1,393 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sales - Teal Wintsch Violins</title>
-    <meta
-      name="description"
-      content="Discover exquisite, handcrafted violins, violas, and cellos for sale at Teal Wintsch Violins. Each instrument is crafted for professional-level performance."
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="images/favicon.ico"
-      rel="icon"
-      sizes="32x32"
-      type="image/x-icon"
-    />
-  </head>
-  <body class="content-page">
-    <header>
-      <nav>
-        <a href="index.html" class="logo">Teal Wintsch</a>
-        <button class="nav-toggle" aria-label="toggle navigation">
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-        </button>
-        <ul>
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="services.html" class="nav-link">Services</a></li>
-          <li><a href="sales.html" class="nav-link active">Sales</a></li>
-          <li><a href="rentals.html" class="nav-link">Rentals</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
 
-    <main>
-      <section class="page active">
-        <h1 class="page-title">Instrum&shy;ents for Sale</h1>
-        <h2 class="visually-hidden">Instruments</h2>
-        <p class="sales-subheading">
-          A curated selection of handcrafted instruments from our collection.
-        </p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales - Teal Wintsch Violins</title>
+  <meta name="description"
+    content="Discover exquisite, handcrafted violins, violas, and cellos for sale at Teal Wintsch Violins. Each instrument is crafted for professional-level performance." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Outfit:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    rel="stylesheet" />
+  <link href="images/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon" />
+</head>
 
-        <div class="sales-section">
-          <div
-            class="sales-tabs"
-            role="tablist"
-            aria-label="Instrument categories"
-          >
-            <button
-              class="sales-tab active"
-              id="tab-violins"
-              role="tab"
-              type="button"
-              aria-selected="true"
-              aria-controls="tabpanel-violins"
-              tabindex="0"
-              data-category="violins"
-            >
-              Violins
-            </button>
-            <button
-              class="sales-tab"
-              id="tab-cellos"
-              role="tab"
-              type="button"
-              aria-selected="false"
-              aria-controls="tabpanel-cellos"
-              tabindex="-1"
-              data-category="cellos"
-            >
-              Cellos
-            </button>
+<body class="content-page">
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Teal Wintsch</a>
+      <button class="nav-toggle" aria-label="toggle navigation">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="sales.html" class="nav-link active">Sales</a></li>
+        <li><a href="rentals.html" class="nav-link">Rentals</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active">
+      <h1 class="page-title">Instrum&shy;ents for Sale</h1>
+      <h2 class="visually-hidden">Instruments</h2>
+      <p class="sales-subheading">
+        A curated selection of handcrafted instruments from our collection.
+      </p>
+
+      <div class="sales-section">
+        <div class="sales-tabs" role="tablist" aria-label="Instrument categories">
+          <button class="sales-tab active" id="tab-violins" role="tab" type="button" aria-selected="true"
+            aria-controls="tabpanel-violins" tabindex="0" data-category="violins">
+            Violins
+          </button>
+          <button class="sales-tab" id="tab-cellos" role="tab" type="button" aria-selected="false"
+            aria-controls="tabpanel-cellos" tabindex="-1" data-category="cellos">
+            Cellos
+          </button>
+        </div>
+
+        <div class="instrument-categories">
+          <!-- Violins Category -->
+          <div class="instrument-category active" id="tabpanel-violins" data-category="violins" role="tabpanel"
+            aria-labelledby="tab-violins" tabindex="-1">
+            <div class="instrument-grid">
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Front view of 2024 Guarneri model violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="Scroll detail of the Guarneri model violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Back plate flame of the Guarneri model violin"
+                      loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2024 "Guarneri" Model Violin</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Powerful, rich, complex
+                  </p>
+                  <p>
+                    Inspired by historic Cremonese workmanship, this
+                    instrument projects with depth and color while retaining
+                    warmth under the ear—ideal for the advancing soloist.
+                  </p>
+                </div>
+              </article>
+
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="Front view of 2023 Artisan violin" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Elegant corner work on the 2023 Artisan violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="Rib and back flame detail of the 2023 Artisan violin"
+                      loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2023 Artisan Violin</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Focused, singing upper register
+                  </p>
+                  <p>
+                    A responsive violin with a clear, lyrical treble and a
+                    supportive lower register—balanced for chamber music and
+                    orchestral versatility.
+                  </p>
+                </div>
+              </article>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="Front view of 2022 Virtuoso model violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Boutique varnish detail of Virtuoso model violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Back flame detail of Virtuoso model violin"
+                      loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2022 “Virtuoso” Model Violin</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Bright, projecting, articulate
+                  </p>
+                  <p>
+                    A versatile violin offering crisp articulation and
+                    sparkling upper register, ideal for recital and ensemble
+                    playing.
+                  </p>
+                </div>
+              </article>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Front view of 2021 Chamber model violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="F-hole close-up of Chamber model violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="Rib work detail of Chamber model violin"
+                      loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2021 “Chamber” Model Violin</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Warm, balanced, rich lows
+                  </p>
+                  <p>
+                    Perfect for chamber musicians, this violin balances warmth
+                    with clarity, supporting intimate ensemble blends.
+                  </p>
+                </div>
+              </article>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="Front view of 2020 Vintage model violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Vintage varnish wear detail" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Backplate figure of Vintage model violin"
+                      loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2020 “Vintage” Model Violin</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Mellow, mature, round
+                  </p>
+                  <p>
+                    Inspired by classic antique designs, this violin offers a
+                    seasoned sound with mature overtones.
+                  </p>
+                </div>
+              </article>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="Front view of 2019 Concerto model violin"
+                      loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder.jpg" alt="Concerto model detail" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/violin-placeholder2.jpg" alt="Back detail of Concerto model violin"
+                      loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2019 “Concerto” Model Violin</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Dynamic, powerful, responsive
+                  </p>
+                  <p>
+                    Designed for orchestral soloists, this violin pushes
+                    through textures with clarity and dynamic range.
+                  </p>
+                </div>
+              </article>
+            </div>
           </div>
 
-          <div class="instrument-categories">
-            <!-- Violins Category -->
-            <div
-              class="instrument-category active"
-              id="tabpanel-violins"
-              data-category="violins"
-              role="tabpanel"
-              aria-labelledby="tab-violins"
-              tabindex="-1"
-            >
-              <div class="instrument-grid">
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Front view of 2024 Guarneri model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="Scroll detail of the Guarneri model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Back plate flame of the Guarneri model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2024 "Guarneri" Model Violin</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Powerful, rich, complex
-                    </p>
-                    <p>
-                      Inspired by historic Cremonese workmanship, this
-                      instrument projects with depth and color while retaining
-                      warmth under the ear—ideal for the advancing soloist.
-                    </p>
-                  </div>
-                </article>
+          <!-- Cellos Category -->
+          <div class="instrument-category" id="tabpanel-cellos" data-category="cellos" role="tabpanel"
+            aria-labelledby="tab-cellos" hidden>
+            <div class="instrument-grid">
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder2.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2024 Montagnana Model Cello</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Deep, resonant bass, singing treble
+                  </p>
+                  <p>
+                    Broad arching and a seasoned spruce top yield a dark,
+                    enveloping sonority with clarity in higher
+                    positions—suited for solo & section playing alike.
+                  </p>
+                </div>
+              </article>
 
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="Front view of 2023 Artisan violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Elegant corner work on the 2023 Artisan violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="Rib and back flame detail of the 2023 Artisan violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2023 Artisan Violin</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Focused, singing upper register
-                    </p>
-                    <p>
-                      A responsive violin with a clear, lyrical treble and a
-                      supportive lower register—balanced for chamber music and
-                      orchestral versatility.
-                    </p>
-                  </div>
-                </article>
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="Front view of 2022 Virtuoso model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Boutique varnish detail of Virtuoso model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Back flame detail of Virtuoso model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2022 “Virtuoso” Model Violin</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Bright, projecting, articulate
-                    </p>
-                    <p>
-                      A versatile violin offering crisp articulation and
-                      sparkling upper register, ideal for recital and ensemble
-                      playing.
-                    </p>
-                  </div>
-                </article>
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Front view of 2021 Chamber model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="F-hole close-up of Chamber model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="Rib work detail of Chamber model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2021 “Chamber” Model Violin</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Warm, balanced, rich lows
-                    </p>
-                    <p>
-                      Perfect for chamber musicians, this violin balances warmth
-                      with clarity, supporting intimate ensemble blends.
-                    </p>
-                  </div>
-                </article>
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="Front view of 2020 Vintage model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Vintage varnish wear detail"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Backplate figure of Vintage model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2020 “Vintage” Model Violin</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Mellow, mature, round
-                    </p>
-                    <p>
-                      Inspired by classic antique designs, this violin offers a
-                      seasoned sound with mature overtones.
-                    </p>
-                  </div>
-                </article>
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="Front view of 2019 Concerto model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder.jpg"
-                        alt="Concerto model detail"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/violin-placeholder2.jpg"
-                        alt="Back detail of Concerto model violin"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2019 “Concerto” Model Violin</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Dynamic, powerful, responsive
-                    </p>
-                    <p>
-                      Designed for orchestral soloists, this violin pushes
-                      through textures with clarity and dynamic range.
-                    </p>
-                  </div>
-                </article>
-              </div>
-            </div>
-
-            <!-- Cellos Category -->
-            <div
-              class="instrument-category"
-              id="tabpanel-cellos"
-              data-category="cellos"
-              role="tabpanel"
-              aria-labelledby="tab-cellos"
-              hidden
-            >
-              <div class="instrument-grid">
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder2.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2024 Montagnana Model Cello</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Deep, resonant bass, singing treble
-                    </p>
-                    <p>
-                      Broad arching and a seasoned spruce top yield a dark,
-                      enveloping sonority with clarity in higher
-                      positions—suited for solo & section playing alike.
-                    </p>
-                  </div>
-                </article>
-
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder2.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder2.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2023 Workshop Cello</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Even response, warm core
-                    </p>
-                    <p>
-                      An inviting cello with quick articulation and a centered
-                      tone—ideal for the advancing student seeking an expressive
-                      upgrade.
-                    </p>
-                  </div>
-                </article>
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder2.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2022 “Virtuoso” Model Cello</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Bright, clear, resonant
-                    </p>
-                    <p>
-                      A meticulously crafted cello offering focused clarity and
-                      lyrical warmth, perfect for solo and ensemble performance.
-                    </p>
-                  </div>
-                </article>
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder2.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2021 “Chamber” Model Cello</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Warm, balanced, rich lows
-                    </p>
-                    <p>
-                      Balanced and expressive, this cello excels in chamber
-                      settings, offering a warm core and seamless projection.
-                    </p>
-                  </div>
-                </article>
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/cello-placeholder2.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2020 “Vintage” Model Cello</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Mellow, mature, full-bodied
-                    </p>
-                    <p>
-                      Authentic antique-inspired model with warm overtones and a
-                      sculpted voice, ideal for seasoned performers seeking rich
-                      sonority.
-                    </p>
-                  </div>
-                </article>
-                <article class="instrument-card" data-scroll-animate>
-                  <div class="instrument-images">
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder2.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                    <figure>
-                      <img
-                        src="images/cello-placeholder.jpg"
-                        alt="Cello placeholder"
-                        loading="lazy"
-                      />
-                    </figure>
-                  </div>
-                  <div class="instrument-info">
-                    <h3>2019 “Concert” Model Cello</h3>
-                    <p class="instrument-meta">
-                      Tonal Profile: Powerful, projecting, nuanced
-                    </p>
-                    <p>
-                      Engineered for concert stage, this cello delivers
-                      commanding projection with balanced warmth and expressive
-                      nuance.
-                    </p>
-                  </div>
-                </article>
-              </div>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder2.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder2.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2023 Workshop Cello</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Even response, warm core
+                  </p>
+                  <p>
+                    An inviting cello with quick articulation and a centered
+                    tone—ideal for the advancing student seeking an expressive
+                    upgrade.
+                  </p>
+                </div>
+              </article>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder2.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2022 “Virtuoso” Model Cello</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Bright, clear, resonant
+                  </p>
+                  <p>
+                    A meticulously crafted cello offering focused clarity and
+                    lyrical warmth, perfect for solo and ensemble performance.
+                  </p>
+                </div>
+              </article>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder2.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2021 “Chamber” Model Cello</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Warm, balanced, rich lows
+                  </p>
+                  <p>
+                    Balanced and expressive, this cello excels in chamber
+                    settings, offering a warm core and seamless projection.
+                  </p>
+                </div>
+              </article>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/cello-placeholder2.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2020 “Vintage” Model Cello</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Mellow, mature, full-bodied
+                  </p>
+                  <p>
+                    Authentic antique-inspired model with warm overtones and a
+                    sculpted voice, ideal for seasoned performers seeking rich
+                    sonority.
+                  </p>
+                </div>
+              </article>
+              <article class="instrument-card" data-scroll-animate>
+                <div class="instrument-images">
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder2.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                  <figure>
+                    <img src="images/cello-placeholder.jpg" alt="Cello placeholder" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="instrument-info">
+                  <h3>2019 “Concert” Model Cello</h3>
+                  <p class="instrument-meta">
+                    Tonal Profile: Powerful, projecting, nuanced
+                  </p>
+                  <p>
+                    Engineered for concert stage, this cello delivers
+                    commanding projection with balanced warmth and expressive
+                    nuance.
+                  </p>
+                </div>
+              </article>
             </div>
           </div>
         </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="sales.html">Sales</a>
-        <a href="rentals.html">Rentals</a>
-        <a href="contact.html">Contact</a>
       </div>
-      <p>&copy; 2025 Teal Wintsch Violins. All Rights Reserved.</p>
-    </footer>
+    </section>
+  </main>
 
-    <script src="script-mpa.js"></script>
-  </body>
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="sales.html">Sales</a>
+      <a href="rentals.html">Rentals</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>&copy; 2025 Teal Wintsch Violins. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script-mpa.js"></script>
+</body>
+
 </html>
